@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="238.397" tests="24" skipped="0" failures="3" errors="0">
+<testcase classname="Login functionality on SauceDemo" name="Successful login with valid credentials" time="4.891">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user enters valid username "standard_user" and password "secret_sauce".passed
+And user clicks login.......................................................passed
+Then user should see the products page......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login functionality on SauceDemo" name="Login failure with invalid credentials" time="2.626">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user enters invalid username "wrong_user" and password "wrong_pass"....passed
+And user clicks login.......................................................passed
+Then user should see error message "Epic sadface: Username and password do not match any user in this service".passed
+]]></system-out>
+</testcase>
+<testcase classname="Login functionality on SauceDemo" name="Login failure with blank input" time="2.45">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user enters blank username " " and password " "........................passed
+And user clicks login.......................................................passed
+Then user should see error message "Epic sadface: Username and password do not match any user in this service".passed
+]]></system-out>
+</testcase>
+<testcase classname="Login functionality on SauceDemo" name="Login failure with blank username only" time="2.471">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user enters blank username "" and password "secret_sauce"..............passed
+And user clicks login.......................................................passed
+Then user should see error message "Epic sadface: Username is required".....passed
+]]></system-out>
+</testcase>
+<testcase classname="Login functionality on SauceDemo" name="Login failure with blank password only" time="2.573">
+<system-out><![CDATA[
+Given user is on the login page.............................................passed
+When user enters valid username "standard_user" and blank password "".......passed
+And user clicks login.......................................................passed
+Then user should see error message "Epic sadface: Password is required".....passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="Add a single item to the cart" time="8.728">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Backpack" to the cart............................passed
+Then cart badge should show "1".............................................passed
+And user should see "Sauce Labs Backpack" in the cart.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="Add multiple items to the cart" time="11.942">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Backpack" to the cart............................passed
+And user adds "Sauce Labs Bike Light" to the cart...........................passed
+Then cart badge should show "2".............................................passed
+And user should see "Sauce Labs Backpack" and "Sauce Labs Bike Light" in the cart.passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="Remove an item from the cart" time="32.148">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Backpack" to the cart............................passed
+And user removes "Sauce Labs Backpack" from the cart........................passed
+Then cart badge should not be visible.......................................passed
+And user should not see "Sauce Labs Backpack" in the cart...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="View cart from cart icon" time="8.851">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Fleece Jacket" to the cart.......................passed
+And user clicks on the cart icon............................................passed
+Then user should be navigated to the cart page..............................passed
+And user should see "Sauce Labs Fleece Jacket" in the cart..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="Proceed to checkout with valid information" time="9.118">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Onesie" to the cart..............................passed
+And user clicks on the cart icon............................................passed
+And user clicks on Checkout.................................................passed
+Then checkout page should be displayed......................................passed
+And user should see Checkout info form......................................passed
+When user enters first name "John"..........................................passed
+And user enters last name "Doe".............................................passed
+And user enters postal code "12345".........................................passed
+And user clicks on Continue.................................................passed
+Then user should be navigated to the Checkout Overview page.................passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="Proceed to checkout with missing first name" time="9.652">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Backpack" to the cart............................passed
+And user clicks on the cart icon............................................passed
+And user clicks on Checkout.................................................passed
+Then checkout page should be displayed......................................passed
+And user should see Checkout info form......................................passed
+When user enters first name ""..............................................passed
+And user enters last name "Doe".............................................passed
+And user enters postal code "12345".........................................passed
+And user clicks on Continue.................................................passed
+Then user should see cart error message "First Name is required"............passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="Proceed to checkout with missing last name" time="10.866">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Bike Light" to the cart..........................passed
+And user clicks on the cart icon............................................passed
+And user clicks on Checkout.................................................passed
+Then checkout page should be displayed......................................passed
+And user should see Checkout info form......................................passed
+When user enters first name "John"..........................................passed
+And user enters last name ""................................................passed
+And user enters postal code "12345".........................................passed
+And user clicks on Continue.................................................passed
+Then user should see cart error message "Last Name is required".............passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="Proceed to checkout with missing postal code" time="9.323">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Fleece Jacket" to the cart.......................passed
+And user clicks on the cart icon............................................passed
+And user clicks on Checkout.................................................passed
+Then checkout page should be displayed......................................passed
+And user should see Checkout info form......................................passed
+When user enters first name "John"..........................................passed
+And user enters last name "Doe".............................................passed
+And user enters postal code ""..............................................passed
+And user clicks on Continue.................................................passed
+Then user should see cart error message "Postal Code is required"...........passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="Complete checkout and finish order" time="19.26">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Onesie" to the cart..............................passed
+And user clicks on the cart icon............................................passed
+And user clicks on Checkout.................................................passed
+And user enters first name "Alice"..........................................passed
+And user enters last name "Smith"...........................................passed
+And user enters postal code "54321".........................................passed
+And user clicks on Continue.................................................passed
+And user clicks on Finish...................................................passed
+Then user should see order confirmation message "Thank you for your order!".passed
+And cart badge should not be visible........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Cart functionality on SauceDemo" name="Clear all items from the cart" time="26.808">
+<failure type="org.openqa.selenium.TimeoutException" message="Expected condition failed: waiting for element to be clickable: By.id: remove-sauce-labs-bike-light (tried for 10 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.0.1', java.version: '21.0.7'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 139.0.7258.155, chrome: {chromedriverVersion: 139.0.7258.154 (9e0d6b2b47f..., userDataDir: /var/folders/v3/kwyxtxws3hx...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:65189}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:65189/devtoo..., se:cdpVersion: 139.0.7258.155, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: c2ba1ea82f1694c6372c1b8839768a2f">
+<![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.id: remove-sauce-labs-bike-light (tried for 10 second(s) with 500 milliseconds interval)
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.0.1', java.version: '21.0.7'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 139.0.7258.155, chrome: {chromedriverVersion: 139.0.7258.154 (9e0d6b2b47f..., userDataDir: /var/folders/v3/kwyxtxws3hx...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:65189}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:65189/devtoo..., se:cdpVersion: 139.0.7258.155, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: c2ba1ea82f1694c6372c1b8839768a2f
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:229)
+	at utils.DriverFactory.waitForElementClickable(DriverFactory.java:66)
+	at pages.CartPage.removeProduct(CartPage.java:65)
+	at stepdefinitions.CartSteps.user_removes_from_the_cart(CartSteps.java:62)
+	at ✽.user removes "Sauce Labs Bike Light" from the cart(file:///Users/hammadafroz/eclipse-workspace/SauseAutomation/src/test/resources/features/cart.feature:95)
+]]>
+</failure>
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user adds "Sauce Labs Backpack" to the cart............................passed
+And user adds "Sauce Labs Bike Light" to the cart...........................passed
+And user clicks on the cart icon............................................passed
+And user removes "Sauce Labs Backpack" from the cart........................passed
+And user removes "Sauce Labs Bike Light" from the cart......................failed
+Then cart badge should not be visible.......................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Homepage Footer Verification on SauceDemo" name="Verify all footer logos are visible" time="17.728">
+<failure type="java.lang.AssertionError" message="No footer logos found expected [true] but found [false]">
+<![CDATA[java.lang.AssertionError: No footer logos found expected [true] but found [false]
+	at org.testng.Assert.fail(Assert.java:110)
+	at org.testng.Assert.failNotEquals(Assert.java:1577)
+	at org.testng.Assert.assertTrue(Assert.java:56)
+	at stepdefinitions.FooterSteps.all_footer_logos_should_be_displayed(FooterSteps.java:25)
+	at ✽.all footer logos should be displayed(file:///Users/hammadafroz/eclipse-workspace/SauseAutomation/src/test/resources/features/footer.feature:8)
+]]>
+</failure>
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user views all footer logos............................................passed
+Then all footer logos should be displayed...................................failed
+]]></system-out>
+</testcase>
+<testcase classname="Homepage Footer Verification on SauceDemo" name="Verify social media icons are visible" time="17.391">
+<failure type="java.lang.AssertionError" message="No social icons found expected [true] but found [false]">
+<![CDATA[java.lang.AssertionError: No social icons found expected [true] but found [false]
+	at org.testng.Assert.fail(Assert.java:110)
+	at org.testng.Assert.failNotEquals(Assert.java:1577)
+	at org.testng.Assert.assertTrue(Assert.java:56)
+	at stepdefinitions.FooterSteps.all_social_media_icons_should_be_displayed(FooterSteps.java:41)
+	at ✽.all social media icons should be displayed(file:///Users/hammadafroz/eclipse-workspace/SauseAutomation/src/test/resources/features/footer.feature:12)
+]]>
+</failure>
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user views all social media icons......................................passed
+Then all social media icons should be displayed.............................failed
+]]></system-out>
+</testcase>
+<testcase classname="Homepage Footer Verification on SauceDemo" name="Verify footer copyright text" time="6.538">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user views footer copyright text.......................................passed
+Then footer should display text "© 2025 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy".passed
+]]></system-out>
+</testcase>
+<testcase classname="Product sorting on SauceDemo homepage" name="Verify dropdown options" time="5.718">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user views the product sort dropdown...................................passed
+Then dropdown should have options:..........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Product sorting on SauceDemo homepage" name="Verify default dropdown selection" time="5.914">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+Then the product sort dropdown should have default option "Name (A to Z)"...passed
+]]></system-out>
+</testcase>
+<testcase classname="Product sorting on SauceDemo homepage" name="Sort products by Name (A to Z)" time="5.706">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user selects "Name (A to Z)" from sort dropdown........................passed
+Then products should be sorted in ascending order by name...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Product sorting on SauceDemo homepage" name="Sort products by Name (Z to A)" time="5.659">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user selects "Name (Z to A)" from sort dropdown........................passed
+Then products should be sorted in descending order by name..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Product sorting on SauceDemo homepage" name="Sort products by Price (low to high)" time="5.908">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user selects "Price (low to high)" from sort dropdown..................passed
+Then products should be sorted in ascending order by price..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Product sorting on SauceDemo homepage" name="Sort products by Price (high to low)" time="5.799">
+<system-out><![CDATA[
+Given user is logged in with username "standard_user" and password "secret_sauce".passed
+When user selects "Price (high to low)" from sort dropdown..................passed
+Then products should be sorted in descending order by price.................passed
+]]></system-out>
+</testcase>
+</testsuite>
